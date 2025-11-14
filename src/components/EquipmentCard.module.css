@@ -1,0 +1,204 @@
+/* 修正版: EquipmentCard.module.css */
+
+.card {
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover:not(.disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: #667eea;
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ✅ 画像ラッパー（4:3比率を維持） */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 75%; /* 4:3 アスペクト比 */
+  background: #f3f4f6;
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imagePlaceholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+}
+
+/* ✅ コンテンツエリア */
+.content {
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.category {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.notes {
+  font-size: 0.7rem;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border-left: 3px solid #f59e0b;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ✅ ステータスエリア */
+.statusWrapper {
+  padding: 0.8rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.status {
+  padding: 0.6rem;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.clickHint {
+  font-size: 0.7rem;
+  color: #6b7280;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ステータス別のスタイル */
+.available .status {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+}
+
+.myBooking .status {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+}
+
+.otherBooking .status {
+  background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+  color: #92400e;
+}
+
+.disabled .status {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+/* 停止中バッジ */
+.inactiveBadge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  background: rgba(220, 38, 38, 0.95);
+  color: white;
+  font-size: 0.7rem;
+  border-radius: 12px;
+  font-weight: bold;
+  z-index: 10;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .imageWrapper {
+    padding-top: 80%; /* スマホでは少し高く */
+  }
+  
+  .content {
+    padding: 0.6rem;
+    gap: 0.4rem;
+  }
+  
+  .category {
+    font-size: 0.7rem;
+  }
+  
+  .name {
+    font-size: 0.85rem;
+    min-height: 2.4em;
+  }
+  
+  .notes {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.5rem;
+  }
+  
+  .statusWrapper {
+    padding: 0.6rem;
+  }
+  
+  .status {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .clickHint {
+    font-size: 0.65rem;
+  }
+  
+  .inactiveBadge {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.65rem;
+  }
+}

@@ -1,0 +1,360 @@
+.tableWrapper {
+  background: white;
+  border-radius: 20px;
+  padding: 0 2rem 2rem 2rem;  /* 上パディングを0に、左右下は2remを維持 */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 80vh;
+  position: relative;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 800px;
+}
+
+.tableHeader {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.tableHeader:first-child {
+  border-top-left-radius: 12px;
+}
+
+.tableHeader:last-child {
+  border-top-right-radius: 12px;
+}
+
+.headerWeekend {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%) !important;
+}
+
+.stickyHeader {
+  position: sticky;
+  left: 0;
+  top: auto;
+  z-index: 250;
+}
+
+.headerCenter {
+  text-align: center;
+}
+
+.headerDate {
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.headerDay {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.tableCell {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+  vertical-align: middle;
+  min-width: 120px;
+  max-width: 120px;
+}
+
+.stickyCell {
+  position: sticky;
+  left: 0;
+  z-index: 200;
+  background: white;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+  min-width: 250px;
+  max-width: 250px;
+  overflow: hidden;
+}
+
+.equipmentNameCell {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 250px;
+  max-width: 250px;
+  overflow: hidden;
+}
+
+.equipmentImage {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.imagePlaceholder {
+  width: 50px;
+  height: 50px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.statusInactive {
+  padding: 0.3rem 0.8rem;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 0.8rem;
+  border-radius: 12px;
+  font-weight: bold;
+  margin-left: 0.5rem;
+}
+
+.isToday {
+  background: #d1fae5 !important;
+}
+
+.isWeekend {
+  background: #e5e7eb !important;
+}
+
+.myBooking {
+  padding: 0.8rem;
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.myBooking:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.otherBooking {
+  padding: 0.8rem;
+  background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+  color: #92400e;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: not-allowed;
+  text-align: center;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  padding: 0.8rem;
+  background: #f9fafb;
+  color: #6b7280;
+  border: 2px dashed #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty:hover {
+  background: #eff6ff;
+  border-color: #667eea;
+  color: #667eea;
+  transform: scale(1.05);
+}
+
+.disabled {
+  padding: 0.8rem;
+  background: #f3f4f6;
+  color: #9ca3af;
+  border-radius: 8px;
+  cursor: not-allowed;
+  text-align: center;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ドラッグ&ドロップ用の行の高さ設定 */
+tbody tr {
+  min-height: 80px;
+  height: 80px;
+}
+
+/* スマホ対応（768px以下） */
+@media (max-width: 768px) {
+  .tableWrapper {
+    padding: 0.3rem;
+    border-radius: 12px;
+    position: relative;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 75vh;
+  }
+  
+  .table {
+    min-width: 500px;
+    position: relative;
+  }
+  
+  .tableHeader {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 0.4rem 0.2rem;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .stickyHeader {
+    position: -webkit-sticky !important;
+    position: sticky !important; 
+    left: 0 !important;
+    top: auto !important;
+    z-index: 250 !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  }
+  
+  .stickyCell {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    left: 0 !important;
+    z-index: 200 !important;
+    background: white !important;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  }
+
+  .headerDate {
+    font-size: 1rem;
+    font-weight: bold;
+  }
+  
+  .headerDay {
+    font-size: 0.75rem;
+  }
+  
+  .tableCell {
+    padding: 0.2rem 0.1rem;
+    min-width: 120px;
+    max-width: 120px;
+  }
+  
+  .equipmentNameCell {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    min-width: 75px;
+    max-width: 75px;
+    padding: 0.15rem;
+  }
+  
+   /* ドラッグハンドルを非表示 */
+  .equipmentNameCell > div:first-child {
+    display: none;
+  }
+  
+  /* テキスト部分のスタイル */
+  .equipmentNameCell > div:last-child {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  
+  .equipmentNameCell span {
+    font-size: 0.65rem;
+    text-align: center;
+    line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    word-break: break-all;
+    white-space: normal;
+  }
+  
+  .equipmentImage,
+  .imagePlaceholder {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .statusInactive {
+    font-size: 0.6rem;
+    padding: 0.1rem 0.3rem;
+    margin-left: 0;
+    margin-top: 0.2rem;
+  }
+  
+  .myBooking,
+  .otherBooking,
+  .empty,
+  .disabled {
+    padding: 0.6rem 0.2rem;
+    font-size: 0.75rem;
+    min-height: 55px;
+    border-radius: 6px;
+  }
+  
+  .myBooking:active {
+    transform: scale(0.95);
+  }
+  
+  .empty:active {
+    transform: scale(0.95);
+  }
+}
+
+.equipmentNotes {
+  font-size: 0.8rem;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  border-left: 3px solid #f59e0b;
+  line-height: 1.4;
+  font-weight: 500;
+  max-width: fit-content;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .equipmentNotes {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+  }
+}
